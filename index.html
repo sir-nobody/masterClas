@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta chartset="UTF-8">
+        <title>Comprendre le numérique</title>
+
+        <style>
+            body{
+                text-align: center;
+                min-height: 100vh;
+                background-color:lightsteelblue;
+                margin:0;
+                padding: 0;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            main{
+                max-width: 900px;
+                margin: 2rem auto;
+            }
+            h1{
+                margin:0;
+                background-color: rgb(162, 183, 210);
+                padding: 2rem 1rem;
+            }
+            li, p{
+                text-align: left;
+            }
+
+
+            footer{
+                margin:0;
+                background-color: rgb(162, 183, 210);
+                padding: 2rem 1rem;
+            }
+
+            .grid{
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-bottom:2rem ;
+            
+            }
+            .section {
+                background-color:rgb(162, 183, 210) ;
+                border-radius: 6px;
+                padding: 1.5rem;
+            }
+            h2{
+                border-bottom: 2px solid rgb(158, 167, 179);
+                padding: 0.5rem;
+            }
+            img{
+                width: 500px;
+            }
+            span{
+                background-color:rgba(255, 255, 255, 0.2);
+            }
+            
+        </style>
+
+
+    </head>
+    
+    <body>
+        <main>
+
+            <h1> Apprehender la notion de DOM en JavaScript</h1>
+
+            <section class="intro">
+                <p>
+                    Lorsque nous visitons une page web, nous voyons du texte, des images, des boutons ou encore des menus interactifs.
+                    Mais derrière cette apparence visuelle se cache une structure invisible que JavaScript peut manipuler : le DOM.
+                  
+                   
+                </p>
+            </section>
+            <div class="grid">
+
+                <section class="section 1">
+                    
+                    <h2>C'est quoi le DOM ?</h2>
+                    <img src="dom-mini.png" alt="">
+                    <p>
+                        Le DOM(Document Object Model) est une représentation de la page HTML sous forme d’arbre. 
+                        Chaque élément devient un <strong>objetHTMLElement</strong>  : les balises main, header, footer, p, div... 
+                        Tout est transformé en nœuds manipulables par JavaScript. Dans cet exemple on peu voir que les balises
+                        header, main , footer sont immédiatement à l'intérieur de body, on dit que ces balises sont les <strong>enfants</strong> 
+                        de body ou que body est leur <strong>parent</strong>. <br>
+                        Ainsi pour un objet, JavaScript regroupe deux éléments :
+
+                    </p> 
+                    
+                    <ul>
+                        <li>Les informations relatives à l'objet (nom, id, class...): Qui correspondent aux propriétés de l'objet/li>
+                        <li>Ce que l'objet fait, comme réagire au survole par exemple: Ce sont les attributs</li>
+                    </ul>
+
+                </section>       
+                    
+                 
+                <section class="section 2">
+                    <h2>Manipuler le DOM avec JavaScript </h2>
+                    <h3>Récupérer un objet du DOM</h3>
+                    <p>
+                      Pour récupérer un objet DOM on pourrait se servir e son id en  faisant : <br>
+                    </p>
+
+                    <span> let btn = document.getElementByid('idButton') </span>
+                    
+                    <p>
+                        Pour récupérer un objet DOM on pourrait se servir de sa classe en faisant : <br>
+                    </p>
+                    <span>let section = document.querySelector('.section')</span>
+                
+                
+                <section class="section 3">
+                    <h3>Modifier le contenu d'un élément</h3>
+                   <span> let h1 = document.querySelector("1 h1") <br>
+                    h1.textContent = "Nouveau titre";   </span>                 
+                </section>
+                
+                <section class="section 4">
+                    <h3>Réagir à un élément comme le clique</h3>
+                    <span>btn.addEventLister('click', ()=>{
+                        alert('Vous avez cliqué')})</span>
+                </section>
+
+            
+            </div>
+        </main>
+    
+        <footer>© 2026 - Comprendre le digital</footer>
+    
+    </body>
+</html>
